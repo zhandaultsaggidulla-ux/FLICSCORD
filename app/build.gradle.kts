@@ -12,8 +12,12 @@ plugins {
     alias(libs.plugins.aboutlibraries.android)
     alias(libs.plugins.ksp)
     alias(libs.plugins.sentry.android)
-    alias(libs.plugins.google.services)
+    alias(libs.plugins.google.services) apply false
     id("kotlin-parcelize")
+}
+
+if (file("google-services.json").exists()) {
+    apply(plugin = "com.google.gms.google-services")
 }
 
 fun property(fileName: String, propertyName: String, fallbackEnv: String? = null): String? {

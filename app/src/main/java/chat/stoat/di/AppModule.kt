@@ -12,7 +12,7 @@ import chat.stoat.platform.AppLanguages
 import chat.stoat.platform.ChuckerDebugTools
 import chat.stoat.platform.DebugTools
 import chat.stoat.platform.ErrorReporter
-import chat.stoat.platform.FirebasePushNotifications
+import chat.stoat.platform.DisabledPushNotifications
 import chat.stoat.platform.InviteLinks
 import chat.stoat.platform.NetworkStatus
 import chat.stoat.platform.PushNotifications
@@ -33,7 +33,7 @@ val appModule = module {
     single<VoiceCalls> { AppVoiceCalls() }
     single<ErrorReporter> { SentryErrorReporter() }
     single<InviteLinks> { AppInviteLinks() }
-    single<PushNotifications> { FirebasePushNotifications(androidContext()) }
+    single<PushNotifications> { DisabledPushNotifications(androidContext()) }
     single<DebugTools> { ChuckerDebugTools() }
     single<AppLanguages> { AndroidAppLanguages(androidContext()) }
     single<AttributionSource> { AppAttributionSource(androidContext()) }
