@@ -103,6 +103,7 @@ import chat.stoat.screens.settings.NotificationsSettingsScreen
 import chat.stoat.screens.settings.ProfileSettingsScreen
 import chat.stoat.screens.settings.SessionSettingsScreen
 import chat.stoat.screens.settings.SettingsScreen
+import chat.stoat.screens.settings.FlicscordStoreScreen
 import chat.stoat.screens.settings.channel.ChannelSettingsHome
 import chat.stoat.screens.settings.channel.ChannelSettingsOverview
 import chat.stoat.screens.settings.channel.ChannelSettingsPermissionEditor
@@ -379,6 +380,7 @@ fun AppEntrypoint(
 
                         listDetail(PaneScene.Settings, navigator) {
                             list<Route.Settings.Home> { _, nav -> SettingsScreen(nav) }
+                            detail<Route.Settings.Store> { _, nav -> FlicscordStoreScreen(nav) }
                             detail<Route.Settings.Account> { _, nav -> AccountSettingsScreen(nav) }
                             detail<Route.Settings.Profile> { _, nav -> ProfileSettingsScreen(nav) }
                             detail<Route.Settings.Sessions> { _, nav -> SessionSettingsScreen(nav) }

@@ -175,10 +175,27 @@ fun SettingsScreen(
                             .testTag("settings_view_sessions")
                             .clickable { navigator.navigate(Route.Settings.Sessions) }
                     )
-
                     ListHeader {
-                        Text(stringResource(Res.string.settings_category_general))
+                        Text("FLICSCORD")
                     }
+                    SettingsListItem(
+                        first = true,
+                        last = true,
+                        headlineContent = { Text("FLICSCORD STORE") },
+                        leadingContent = {
+                            SettingsIcon {
+                                Icon(
+                                    painter = StoatIcons.About.painter(),
+                                    contentDescription = null,
+                                )
+                            }
+                        },
+                        detailRoute = Route.Settings.Store,
+                        modifier = Modifier
+                            .testTag("settings_view_flicscord_store")
+                            .clickable { navigator.navigate(Route.Settings.Store) }
+                    )
+\1
 
                     SettingsListItem(
                         first = true,
