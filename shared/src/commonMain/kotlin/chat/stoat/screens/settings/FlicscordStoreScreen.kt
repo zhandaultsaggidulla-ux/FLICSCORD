@@ -48,7 +48,7 @@ fun FlicscordStoreScreen(navigator: Navigator) {
                         style = MaterialTheme.typography.headlineLarge
                     )
                     Text("Демонстрационный баланс")
-                    Text("ТВОЙ ID: ${StoatAPI.selfId ?: \"не загружен\"}")
+                    Text("ТВОЙ ID: " + (StoatAPI.selfId ?: "не загружен"))
                 }
             }
 
