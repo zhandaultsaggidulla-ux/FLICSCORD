@@ -195,7 +195,6 @@ fun SettingsScreen(
                             .testTag("settings_view_flicscord_store")
                             .clickable { navigator.navigate(Route.Settings.Store) }
                     )
-\1
 
                     SettingsListItem(
                         first = true,
