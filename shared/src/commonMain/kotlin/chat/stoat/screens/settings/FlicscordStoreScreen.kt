@@ -1,5 +1,7 @@
 package chat.stoat.screens.settings
 
+import chat.stoat.api.StoatAPI
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -46,6 +48,7 @@ fun FlicscordStoreScreen(navigator: Navigator) {
                         style = MaterialTheme.typography.headlineLarge
                     )
                     Text("Демонстрационный баланс")
+                    Text("ТВОЙ ID: ${StoatAPI.selfId ?: \"не загружен\"}")
                 }
             }
 
