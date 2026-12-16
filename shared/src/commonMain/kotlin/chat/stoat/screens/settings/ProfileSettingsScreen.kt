@@ -41,6 +41,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import chat.stoat.api.StoatAPI
+import chat.stoat.api.StoatAPIHost
 import chat.stoat.api.routes.user.fetchUserProfile
 import chat.stoat.api.routes.user.patchSelf
 import chat.stoat.composables.generic.InlineMediaPicker
@@ -81,6 +82,9 @@ class ProfileSettingsScreenViewModel : ViewModel() {
     var currentPronouns by mutableStateOf<String?>(null)
     var pendingPronouns by mutableStateOf("")
     var pronounsError by mutableStateOf<String?>(null)
+    var currentCustomTag by mutableStateOf("")
+    var pendingCustomTag by mutableStateOf("")
+    var customTagError by mutableStateOf<String?>(null)
 
     init {
         StoatAPI.selfId?.let { self ->
@@ -94,6 +98,10 @@ class ProfileSettingsScreenViewModel : ViewModel() {
                 pendingPronouns = user.pronouns.orEmpty()
             }
             viewModelScope.launch {
+                val tagKey = "flicscord/customTag/$self"
+                pendingCustomTag = StoatAPIHost.storage.kvStorage.get(tagKey).orEmpty()
+                currentCustomTag = pendingCustomTag
+
                 currentProfile = fetchUserProfile(self)
                 currentProfile!!.background?.id?.let {
                     backgroundModel = "$STOAT_FILES/backgrounds/${it}"
@@ -221,6 +229,27 @@ class ProfileSettingsScreenViewModel : ViewModel() {
                 pendingPronouns = normalizedPronouns
             } catch (e: Exception) {
                 pronounsError = e.message
+            }
+        }
+    }
+
+    fun saveCustomTag() {
+        customTagError = null
+        val normalizedTag = pendingCustomTag.trim().take(32)
+        val self = StoatAPI.selfId ?: return
+
+        viewModelScope.launch {
+            try {
+                val key = "flicscord/customTag/$self"
+                if (normalizedTag.isEmpty()) {
+                    StoatAPIHost.storage.kvStorage.remove(key)
+                } else {
+                    StoatAPIHost.storage.kvStorage.set(key, normalizedTag)
+                }
+                currentCustomTag = normalizedTag
+                pendingCustomTag = normalizedTag
+            } catch (e: Exception) {
+                customTagError = e.message ?: "Не удалось сохранить тег"
             }
         }
     }
@@ -450,6 +479,43 @@ fun ProfileSettingsScreen(
                                 text = stringResource(Res.string.settings_profile_save),
                                 style = MaterialTheme.typography.bodySmall
                             )
+                        }
+
+                        Spacer(Modifier.height(16.dp))
+
+                        OutlinedTextField(
+                            value = viewModel.pendingCustomTag,
+                            onValueChange = { value ->
+                                if (value.length <= 32) {
+                                    viewModel.pendingCustomTag = value
+                                }
+                            },
+                            label = { Text("Мой тег Flicscord") },
+                            placeholder = { Text("Например: HESS FLICSCORD") },
+                            singleLine = true,
+                            isError = viewModel.customTagError != null,
+                            modifier = Modifier.fillMaxWidth(),
+                        )
+
+                        AnimatedVisibility(visible = viewModel.customTagError != null) {
+                            Text(
+                                text = viewModel.customTagError ?: "",
+                                color = MaterialTheme.colorScheme.error,
+                                modifier = Modifier.padding(top = 8.dp)
+                            )
+                        }
+
+                        TextButton(
+                            onClick = viewModel::saveCustomTag,
+                            enabled = viewModel.pendingCustomTag.trim() != viewModel.currentCustomTag,
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Icon(
+                                painter = StoatIcons.Save.painter(),
+                                contentDescription = null
+                            )
+                            Spacer(modifier = Modifier.width(8.dp))
+                            Text("Сохранить тег")
                         }
 
                         Spacer(Modifier.height(16.dp))
