@@ -198,6 +198,23 @@ fun SettingsScreen(
 
                     SettingsListItem(
                         first = true,
+                        headlineContent = { Text("FLICSCORD INVENTORY") },
+                        leadingContent = {
+                            SettingsIcon {
+                                Icon(
+                                    painter = StoatIcons.About.painter(),
+                                    contentDescription = null,
+                                )
+                            }
+                        },
+                        detailRoute = Route.Settings.Inventory,
+                        modifier = Modifier
+                            .testTag("settings_view_flicscord_inventory")
+                            .clickable { navigator.navigate(Route.Settings.Inventory) }
+                    )
+
+                    SettingsListItem(
+                        first = true,
                         headlineContent = { Text(text = stringResource(Res.string.settings_appearance)) },
                         leadingContent = {
                             SettingsIcon {

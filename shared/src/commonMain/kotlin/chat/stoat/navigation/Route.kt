@@ -57,6 +57,7 @@ sealed interface Route : NavKey {
         @Serializable data object Experiments : Settings
         @Serializable data object Language : Settings
         @Serializable data object Store : Settings
+        @Serializable data object Inventory : Settings
     }
 
     @Serializable
