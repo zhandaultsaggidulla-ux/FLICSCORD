@@ -111,7 +111,7 @@ fun FlicscordStoreScreen(navigator: Navigator) {
                             Text(item.description)
                             Text("Категория: ${item.category}")
                             Text("Цена: ${item.price} Coins")
-                            Text("Остаток: ${item.stock}")
+                            Text(if (item.stock == "∞") "Остаток: не ограничен" else "Остаток: ${item.stock}")
                             Button(
                                 enabled = !loading &&
                                     (item.stock.toIntOrNull()?.let { it > 0 } ?: true),

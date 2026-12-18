@@ -9,6 +9,7 @@ import io.ktor.client.statement.bodyAsText
 import io.ktor.http.ContentType
 import io.ktor.http.contentType
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
@@ -106,7 +107,7 @@ object FlicscordStoreApi {
                     description = item["description"]?.jsonPrimitive?.content ?: "",
                     category = item["category"]?.jsonPrimitive?.content ?: "",
                     price = item["price"]?.jsonPrimitive?.content ?: "0",
-                    stock = item["stock"]?.jsonPrimitive?.content ?: "0"
+                    stock = item["stock"]?.let { if (it == JsonNull) "∞" else it.jsonPrimitive.content } ?: "∞"
                 )
             } ?: emptyList()
 
